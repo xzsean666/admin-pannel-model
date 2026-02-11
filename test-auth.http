@@ -1,0 +1,48 @@
+### Create Invite Code
+POST http://localhost:3000/api/auth/invite-code
+Content-Type: application/json
+
+{
+    "username": "testuser"
+}
+
+### Register OTP (Get QR Code)
+# @name register
+POST http://localhost:3000/api/auth/register-otp
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "inviteCode": "{{inviteCode}}"
+}
+
+### Verify OTP (Complete Registration)
+POST http://localhost:3000/api/auth/verify-otp
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "token": "123456" 
+}
+# Note: You need a real token generated from the secret in the QR code
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "token": "123456"
+}
+
+### Admin: List Users
+GET http://localhost:3000/api/admin/users
+
+### Admin: Toggle Role
+PUT http://localhost:3000/api/admin/user-role
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "isAdmin": true
+}

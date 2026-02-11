@@ -1,0 +1,46 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+# pnpm-lock.yaml
+# Keep pnpm-lock.yaml in build context for reproducible builds, but maybe user wants it ignored? No, standard is to keep it.
+# Wait, if I ignore pnpm-lock.yaml, I can't use it for install. So DO NOT ignore pnpm-lock.yaml.
+# But dependencies are ignored (node_modules).
+
+# System files
+.git
+.DS_Store
+.idea
+.vscode
+
+# Local env files
+.env
+.env.*
+
+# Data
+data/*
+!data/.gitkeep
+# (If we want to keep the folder structure, but usually data is volume mounted)
+# Specifically ignore the sqlite file if it's there
+data/*.sqlite
+data/*.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Misc
+tmp
+utils
+test-auth.http
+test-snapshot.ts

@@ -1,0 +1,89 @@
+# Rebuild Progress
+
+## 进度记录
+
+- [x] 初始化项目结构 (Nuxt 4.3)
+- [x] 重构 `DBService` 为通用版本 @done(2026-02-07 14:20)
+    - [x] 在 `helpers/dbUtils/KVPostgresql.ts` 中添加 `close` 方法
+    - [x] 创建 `helpers/dbUtils/dbService.ts` 实现通用 `DBService`
+    - [x] 定义 `db_tables` 常量
+- [x] SqliteDBService (@done(2026-02-07 14:30))
+    - [x] 在 `helpers/dbUtils/dbService.ts` 中添加 `SqliteDBService` 类
+    - [x] 为 `PGDBService` 和 `SqliteDBService` 添加单例模式支持 (`getInstance`)
+    - [x] 导出 `sqliteDBService` 便捷实例
+- [x] 修复 `sqlite3` 构建问题 @done(2026-02-07 16:50)
+    - [x] 配置 `pnpm.onlyBuiltDependencies` 自动批准构建
+    - [x] 确保 `node-gyp` 可用以支持源码编译
+    - [x] 验证 `sqlite3` 在开发环境的正常运行
+- [x] 修复 `JWTHelper` 运行时错误 @done(2026-02-07 17:30)
+    - [x] 修正 `jsonwebtoken` 导入方式以兼容 ESM 环境 (`jwt.sign` fix)
+- [x] 优化配置验证 `app/helpers/config.ts` @done(2026-02-07 17:35)
+    - [x] 修正 `ADMIN_AUTH_CODE` 环境变量映射
+    - [x] 增加启动时关键配置检查 (`DATABASE_URL`, `JWT_SECRET`, `ADMIN_AUTH_CODE`)
+- [x] 项目结构重构 (Move server to app/server, srcDir: 'app') @done(2026-02-07 21:40)
+- [x] 首页仪表盘 (Main Dashboard) @done(2026-02-07 21:45)
+    - [x] 实现了 `getAllFuturesPositionsStrategyOverview` 聚合服务
+    - [x] 完成了 `/api/v1/binance/dashboard/overview` 服务端接口
+    - [x] 迁移并重构了首页 `app/pages/index.vue` (Vanilla CSS)
+- [x] 币安账户管理 (Binance Account Management) @done(2026-02-07 22:08)
+    - [x] 多账户环境变量加载 (`binanceConfig.ts`)
+    - [x] 统一账户服务管理 (`binanceService.ts`)
+    - [x] Server API 对接 (Accounts overview, Combined orders)
+    - [x] 前端页面迁移与 UI 重构 (`BinanceAccounts.vue`)
+    - [x] 补全 `BinanceAPIHelper` 与 `types.ts`
+    - [x] 样式 Vanilla CSS 重构 (深色专业主题)
+    - [x] Run Details UI Optimization @done(2026-02-08 10:15)
+    - [x] Update details summary with more metadata (argv, timestamps)
+    - [x] Redesign log viewer with terminal style
+    - [x] Implement auto-scroll for logs
+    - [x] Refine modal layout and visual hierarchy
+- [x] PrimeVue Integration & UI Enhancement @done(2026-02-08 10:45)
+    - [x] Install and configure PrimeVue
+    - [x] Refactor `QuantTradeScripts.vue` header and selectors
+    - [x] Refactor `QuantTradeScripts.vue` tables with PrimeVue `DataTable`
+    - [x] Refactor `QuantTradeScripts.vue` modals with PrimeVue `Dialog`
+    - [x] Apply final visual polish with Aura theme
+- [x] Final Verification @done(2026-02-08 10:45)
+    - [x] 创建全局 `TheHeader.vue` 导航栏
+    - [x] 重构 `app.vue` 支持顶部导航 + 主内容区布局
+    - [x] 将币安账户页面设置为默认首页 (`index.vue`)
+    - [x] 优化各页面样式，移除冗余 Header
+- [x] QuantTrade 脚本管理 (QuantTrade Scripts Management) @done(2026-02-08 11:05)
+    - [x] 多网络配置支持 (`config.ts`)
+    - [x] Backend Proxy 服务实现 (`quantScriptService.ts`)
+    - [x] 修复 API 代理路径问题 (添加 `/v1` 前缀支持)
+    - [x] 实现“无感刷新”逻辑，优化用户体验 @done(2026-02-08 10:10)
+    - [x] 优化 Details 详情展示格式 (终端风格、元数据增强、自动滚动) @done(2026-02-08 10:15)
+    - [x] 引入 PrimeVue UI 库，全面重构 UI 交互，提升质感 @done(2026-02-08 10:45)
+    - [x] 重构表格样式为专业深色主题 (解决 PrimeVue 组件白色背景问题) @done(2026-02-08 11:05)
+    - [x] Server API 对接 (Networks list, Proxy, Run strategy)
+    - [x] 前端页面迁移与 UI 重构 (`QuantTradeScripts.vue`)
+    - [x] 修复前端模板 lint 错误与变量验证逻辑
+    - [x] 样式 Vanilla CSS 重构 (深色专业主题)
+- [x] 修复 Redis URL 格式问题 @done(2026-02-08 15:05)
+    - [x] 修正 `.env` 中的 `REDIS_URL` 格式，确保密码被正确识别
+- [x] Redis-based Strategies 迁移 (Futures Strategies) @done(2026-02-08 15:30)
+    - [x] 实现 `RedisService` 处理 MsgPack 数据解析
+    - [x] 实现 `MetricsHelper` 计算量化指标 (Sharpe, Max Drawdown 等)
+    - [x] 重构 `TradeLiveService` 直接读取 Redis 状态
+    - [x] 实现 `FuturesStrategies.vue` 页面与实时监控功能
+    - [x] 导航栏集成
+- [x] Native Run-Strategy API 重构 (Rebuild run-strategy API natively) @done(2026-02-08 16:30)
+- [x] 币安账户快照服务迁移 (Binance Accounts Snapshot Service) @done(2026-02-08 16:55)
+    - [x] 实现 `binanceSnapshotService.ts` 及其数据清洗逻辑 (兼容旧版数据格式)
+    - [x] 实现 Nitro 插件 `binanceSnapshot.ts` 自动执行每5分钟快照任务
+    - [x] 设置 5 分钟快照间隔
+- [x] 风险状态页面迁移 (Risk Status Migration) @done(2026-02-08 18:05)
+    - [x] 移植 `riskMetrics.ts` 和 `riskMetricsHelper.ts` 计算逻辑
+    - [x] 实现 `RiskService` 聚合账户与策略风险指标
+    - [x] 完成 `RiskStatus.vue` 页面与 `RiskMetricCard.vue` 组件 (Vanilla CSS)
+    - [x] 全局导航集成
+- [x] 策略风险因子增强 (Strategy Risk Factors Enhancement) @done(2026-02-08 18:35)
+    - [x] 在 `MetricsHelper.ts` 中补全 Sortino, Calmar 和年化指标计算
+    - [x] 在 `TradeLiveService.ts` 中集成 `RiskMetricsHelper` 计算策略 Tail Risk
+    - [x] 更新 `RiskStatus.vue` 展示更完整的策略风险因子 (收益分布、极端风险等)
+- [x] Admin 与 ACL 权限系统迁移 (Admin & ACL Migration) @done(2026-02-09 10:45)
+    - [x] 迁移 `UserService` 中的 Admin 与 Privileges 逻辑
+    - [x] 实现 Admin Privileges 管理接口 (`/api/admin/user-privileges`, `/api/admin/all-user-privileges`)
+    - [x] 实现前端权限 Composable `useUserPermissions`
+    - [x] 重构全局导航栏 `TheHeader.vue` 实现基于权限的动态显示

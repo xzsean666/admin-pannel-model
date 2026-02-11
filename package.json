@@ -1,0 +1,62 @@
+{
+  "name": "trade-dashboard",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "sudo rm -rf .nuxt && nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@primeuix/themes": "^2.0.3",
+    "@primevue/nuxt-module": "^4.5.4",
+    "@primevue/themes": "^4.5.4",
+    "@types/axios": "^0.14.4",
+    "@types/ioredis": "^5.0.0",
+    "@types/jszip": "^3.4.1",
+    "axios": "^1.13.4",
+    "dotenv": "^17.2.4",
+    "ioredis": "^5.9.2",
+    "jsonwebtoken": "^9.0.3",
+    "jszip": "^3.10.1",
+    "jwt-decode": "^4.0.0",
+    "lucide-vue-next": "^0.563.0",
+    "msgpackr": "^1.11.8",
+    "nuxt": "^4.3.0",
+    "otplib": "^12.0.1",
+    "pg": "^8.18.0",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.4",
+    "qrcode": "^1.5.4",
+    "reflect-metadata": "^0.2.2",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.28",
+    "uuid": "^13.0.0",
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "better-sqlite3",
+      "esbuild",
+      "msgpackr-extract",
+      "sqlite3"
+    ]
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@types/node": "^25.2.1",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^20.6.0",
+    "node-gyp": "^12.2.0",
+    "vitest": "^4.0.18"
+  }
+}
